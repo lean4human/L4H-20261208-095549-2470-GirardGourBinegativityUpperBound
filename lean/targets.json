@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-095549-2470-GirardGourBinegativityUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every two-qubit density matrix $\\rho$ with fixed negativity $N(\\rho)=\\nu$ and concurrence $C(\\rho)=c$ such that $c^2+\\nu^2>0$, does the upper inequality of Girard and Gour’s Eq. (9) hold?\n$$\nN_2(\\rho)\\ \\le\\ \\frac{\\nu}{2}\\,\\frac{(c+\\nu)^2}{c^2+\\nu^2}.\n$$",
+          "title": "Girard and Gour’s Binegativity Upper Bound at Fixed Negativity and Concurrence",
+          "value": "The bound tests whether two established entanglement measures constrain the possible binegativity of arbitrary two-qubit states as tightly as they do for the family in Appendix B."
+        },
+        "zh": {
+          "statement": "对任意两量子比特密度矩阵 $\\rho$，固定其负性 $N(\\rho)=\\nu$ 和并发度（concurrence）$C(\\rho)=c$，且 $c^2+\\nu^2>0$。Girard 与 Gour 的式 (9) 右侧不等式是否总成立？\n$$\nN_2(\\rho)\\ \\le\\ \\frac{\\nu}{2}\\,\\frac{(c+\\nu)^2}{c^2+\\nu^2}.\n$$",
+          "title": "Girard–Gour 双负性上界猜想（固定负性与并发度）",
+          "value": "该上界检验两种常用的纠缠度量对任意两量子比特态双负性的约束，是否与它们对附录 B 中态族的约束同样强。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark W. Girard",
+          "Gilad Gour"
+        ],
+        "locator": "p. 3, “Properties of and bounds for the binegativity,” Eq. (9), right-hand inequality, and Fig. 3.",
+        "path": "README.md",
+        "prior_credit": "Mark W. Girard and Gilad Gour proposed the general upper bound from numerical evidence and derived it for their family in Appendix B, Eq. (B3). The cited TrureTuring declaration result gives a formal refutation of the general upper inequality via a rank-two state.",
+        "revision": "f63ee03b93e8eb87d39abba5c19589ad61c67a23",
+        "sha256": "8bc10f9bda8407b4081c4761beb0adf0cba728e09c95771165aa0c03c582cd67"
+      },
+      "state": "preparing",
+      "target_digest": "8294f8c47abb80e7bb18999d032ab98770bc17ee3d03e230db818686e096597d"
+    }
+  }
 }
