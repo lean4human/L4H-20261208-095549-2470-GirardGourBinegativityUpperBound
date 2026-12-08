@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Pure states and mixed states of every rank are in the density domain.",
+      "clause": "two-qubit-density",
+      "conclusion": "The bound is stated for each such state.",
+      "definitions": "TwoQubitMatrix is a complex matrix indexed by two copies of Fin 2 × Fin 2. IsDensity is positive semidefiniteness and trace one.",
+      "dependencies": "Mathlib matrix positive semidefiniteness and trace.",
+      "hypotheses": "Positive semidefiniteness and trace one give an arbitrary physical two-qubit state.",
+      "nonvacuity": "The pinned proof checks positive semidefiniteness and trace one for a concrete rank-two state.",
+      "quantifiers": "Every complex two-qubit density matrix is included, of any rank.",
+      "scope_and_credit": "Girard and Gour state the universal density-state scope in the paragraph adjoining Eq. (9).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The negative part of a positive semidefinite partial transpose is zero, giving both N and N₂ equal to zero.",
+      "clause": "negativity-and-binegativity",
+      "conclusion": "The factors and order of the two partial transposes and negative parts match the definitions.",
+      "definitions": "The second-factor index swap is partial transpose. Mathlib’s Hermitian negative part gives the positive semidefinite spectral negative part. Taking the real part of its real trace realizes the paper’s trace.",
+      "dependencies": "Mathlib Hermitian matrix functional calculus and matrix order.",
+      "hypotheses": "The density matrix is Hermitian and partial transpose preserves Hermiticity. Thus both spectral negative parts are taken on Hermitian matrices.",
+      "nonvacuity": "In the pinned witness, N is 2/13 and N₂ is 1/7.",
+      "quantifiers": "Both entanglement quantities are evaluated on the same density matrix.",
+      "scope_and_credit": "Negativity and Eq. (1) on p. 1 of Girard and Gour, arXiv:1701.02724v3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The excluded pair (0,0) is the separable case by the discussion after Property 2. It has N₂=0. All other realized pairs are included, including c=ν>0.",
+      "clause": "fixed-measurements",
+      "conclusion": "The inequality is evaluated at the measured pair of the same state.",
+      "definitions": "The concurrence is the finite convex roof of twice the modulus of the determinant of the pure-state coefficient matrix. This agrees with the Wootters formula in Appendix A.",
+      "dependencies": "Girard and Gour Appendix A §1 and Wootters, Phys. Rev. Lett. 80 (1998), Eqs. (7), (10) and the argument following Eq. (19).",
+      "hypotheses": "The ensemble vectors have norm one, the weights are nonnegative, and taking trace of the decomposition gives total weight one. The printed quotient requires c² + ν² > 0.",
+      "nonvacuity": "Spectral decomposition supplies a finite ensemble for a density matrix. The pinned proof supplies a concrete ensemble for its witness and certifies ν>0.",
+      "quantifiers": "The real parameters ν and c range universally and the two equalities select the realized pair.",
+      "scope_and_credit": "The equalities are those printed with Eq. (9). Wootters supplies the equivalence between the convex roof and the spectral formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At c=ν>0 the bound reduces to N₂≤ν.",
+      "clause": "upper-inequality",
+      "conclusion": "N₂ is at most the printed candidate upper bound.",
+      "definitions": "The real quotient preserves all factors and both squared expressions of the right side of Eq. (9).",
+      "dependencies": "The pinned TrureTuring declaration TwoQubitBinegativityUpperBoundRefutation.result independently compiles and yields the negation of the frozen target.",
+      "hypotheses": "The state and pair satisfy the preceding density, measurement and denominator conditions.",
+      "nonvacuity": "A rank-two counterexample with N₂=1/7 gives a candidate upper bound at most 9/65.",
+      "quantifiers": "The upper inequality is proposed for every density matrix at its realized pair whenever the printed denominator is positive.",
+      "scope_and_credit": "Mark W. Girard and Gilad Gour conjectured this general upper inequality in 2017. Appendix B, Eq. (B3), gives the formula for the restricted Eq. (10) family. TrureTuring supplies the later general refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2ddcb3074da641ef131a1818ead6ab3836f0d2510a28a560751eb68da6255112",
+  "repository": "lean4human/L4H-20261208-095549-2470-GirardGourBinegativityUpperBound",
+  "reviewer_operation": "site-review-Gal-rHm0vae_20w74O3A9vMH4-XBDK8zxMhKnfLHt1w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On p. 3 of the pinned v3, Eq. (9) and its adjoining text give the universal upper inequality for two-qubit states at their measured negativity and concurrence. The normalization, spectral negative parts, and concurrence agree with p. 1, Eq. (1), and Appendix A §1 with Wootters’ concurrence theorem. The positivity guard states the domain of the printed quotient. The two languages and the production Target.lean match the source on this complete upper-bound subquestion. Appendix B derives the stated upper formula for the Eq. (10) family. The pinned later refutation was compiled from source against the exact frozen production target.",
+  "source_digest": "8bc10f9bda8407b4081c4761beb0adf0cba728e09c95771165aa0c03c582cd67",
+  "target_id": "proposition"
+}

@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The state $\\rho$ is a positive semidefinite matrix of trace one on $\\mathbb C^2\\otimes\\mathbb C^2$.",
+      "id": "two-qubit-density",
+      "lean_fragment": "∀ ρ : TwoQubitMatrix, IsDensity ρ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N(\\rho)=2\\operatorname{Tr}[(\\rho^\\Gamma)_-],\\qquad",
+      "id": "negativity-and-binegativity",
+      "lean_fragment": "((partialTranspose ρ)⁻).trace.re +\n    2 * ((partialTranspose ((partialTranspose ρ)⁻))⁻).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with fixed negativity $N(\\rho)=\\nu$ and concurrence $C(\\rho)=c$ such that $c^2+\\nu^2>0$",
+      "id": "fixed-measurements",
+      "lean_fragment": "negativity ρ = ν → concurrence ρ = c → 0 < c ^ 2 + ν ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N_2(\\rho)\\ \\le\\ \\frac{\\nu}{2}\\,\\frac{(c+\\nu)^2}{c^2+\\nu^2}.",
+      "id": "upper-inequality",
+      "lean_fragment": "binegativity ρ ≤ ν / 2 * (c + ν) ^ 2 / (c ^ 2 + ν ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f63ee03b93e8eb87d39abba5c19589ad61c67a23",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition tests the printed upper inequality on every two-qubit density matrix wherever its quotient is defined.",
+      "credit": "Mark W. Girard and Gilad Gour proposed this upper inequality in The binegativity of two qubits, first posted in January 2017. This review uses arXiv:1701.02724v3, dated 10 February 2017. The cited TrureTuring declaration provides a later formal refutation.",
+      "motivation": "Girard and Gour used numerical evidence to propose a region for the three entanglement quantities of two-qubit states. Its Eq. (9) upper inequality asks how large binegativity can be at fixed negativity and concurrence.",
+      "statement": "For every two-qubit density matrix $\\rho$ with fixed negativity $N(\\rho)=\\nu$ and concurrence $C(\\rho)=c$ such that $c^2+\\nu^2>0$, does the upper inequality of Girard and Gour’s Eq. (9) hold?\n$$\nN_2(\\rho)\\ \\le\\ \\frac{\\nu}{2}\\,\\frac{(c+\\nu)^2}{c^2+\\nu^2}.\n$$",
+      "title": "Girard and Gour’s Binegativity Upper Bound at Fixed Negativity and Concurrence"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题检验任意两量子比特密度矩阵在分式有定义时是否满足原文上界。",
+      "credit": "Mark W. Girard 与 Gilad Gour 于 2017 年在《The binegativity of two qubits》中提出该上界。本次审核依据 2017 年 2 月 10 日的 arXiv:1701.02724v3。所引 TrureTuring 声明给出了后续形式化否证。",
+      "motivation": "Girard 与 Gour 根据数值证据提出了两量子比特态三种纠缠量的取值区域。式 (9) 的右侧不等式询问固定负性与并发度时双负性是否服从所给上界。",
+      "statement": "对任意两量子比特密度矩阵 $\\rho$，固定其负性 $N(\\rho)=\\nu$ 和并发度（concurrence）$C(\\rho)=c$，且 $c^2+\\nu^2>0$。Girard 与 Gour 的式 (9) 右侧不等式是否总成立？\n$$\nN_2(\\rho)\\ \\le\\ \\frac{\\nu}{2}\\,\\frac{(c+\\nu)^2}{c^2+\\nu^2}.\n$$",
+      "title": "Girard–Gour 双负性上界猜想（固定负性与并发度）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-095549-2470-GirardGourBinegativityUpperBound",
+  "review_scope": {
+    "boundary_cases": "For the separable pair (c,ν)=(0,0), the displayed quotient is undefined. Binegativity is zero there. The original p. 2 discussion and Property 1 identify this pair.",
+    "correspondence": {
+      "conclusion": "The binegativity is bounded above by (ν/2)(c+ν)²/(c²+ν²).",
+      "correspondence": "The English and Chinese publication fields and the frozen Lean target have the same objects, scope and inequality. The independently compiled proof uses a concrete state with strictly positive negativity.",
+      "definitions": "Page 1 and Eq. (1) give the trace definitions. Appendix A §1 gives the Wootters concurrence formula, which equals the finite convex roof used in Lean.",
+      "hypotheses": "Arbitrary positive semidefinite trace-one complex two-qubit states, with observed values N(ρ)=ν and C(ρ)=c and positive denominator for the printed quotient.",
+      "reviewer": "site-review-Gal-rHm0vae_20w74O3A9vMH4-XBDK8zxMhKnfLHt1w",
+      "scope": "This entry comprises the general upper inequality of Eq. (9). Appendix B treats the particular Eq. (10) family. The left side of Eq. (9), the lower bounds of Eqs. (7) and (8), and channel monotonicity are independent statements.",
+      "source_statement": "arXiv:1701.02724v3, p. 3, Eq. (9) right-hand inequality and Fig. 3. The text explicitly conjectures the bound for all states at fixed negativity and concurrence."
+    },
+    "dependencies": "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, and independently compiled TrureTuring 319003fd4fb142c40fd66dcc33ac1295944461b1 for the refutation.",
+    "domains": "Density matrices on ℂ² ⊗ ℂ² and real negativity and concurrence.",
+    "nonvacuity": "Independent Lean compilation verifies a refutation using a density witness with negativity 2/13, concurrence at least 4/13 and binegativity 1/7.",
+    "preparer": "site-publication-f63ee03b93e8eb87d39abba5c19589ad61c67a23",
+    "reviewer": "site-review-Gal-rHm0vae_20w74O3A9vMH4-XBDK8zxMhKnfLHt1w",
+    "source_sha256": "8bc10f9bda8407b4081c4761beb0adf0cba728e09c95771165aa0c03c582cd67",
+    "target_digest": "8294f8c47abb80e7bb18999d032ab98770bc17ee3d03e230db818686e096597d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark W. Girard",
+      "Gilad Gour"
+    ],
+    "locator": "p. 3, “Properties of and bounds for the binegativity,” Eq. (9), right-hand inequality, and Fig. 3.",
+    "path": "README.md",
+    "prior_credit": "Mark W. Girard and Gilad Gour proposed the general upper bound from numerical evidence and derived it for their family in Appendix B, Eq. (B3). The cited TrureTuring declaration result gives a formal refutation of the general upper inequality via a rank-two state.",
+    "revision": "f63ee03b93e8eb87d39abba5c19589ad61c67a23",
+    "sha256": "8bc10f9bda8407b4081c4761beb0adf0cba728e09c95771165aa0c03c582cd67"
+  },
+  "source_digest": "8bc10f9bda8407b4081c4761beb0adf0cba728e09c95771165aa0c03c582cd67",
+  "sources": {
+    "README.md": {
+      "sha256": "8bc10f9bda8407b4081c4761beb0adf0cba728e09c95771165aa0c03c582cd67"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\nabbrev BinegativityUpperBound.TwoQubitMatrix := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\n\nopen BinegativityUpperBound\n\n/-- Partial transpose on the second qubit, in the computational basis. -/\ndef BinegativityUpperBound.partialTranspose (ρ : TwoQubitMatrix) : TwoQubitMatrix :=\n  fun (i, j) (k, l) => ρ (i, l) (k, j)\n\ndef BinegativityUpperBound.IsDensity (ρ : TwoQubitMatrix) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\nnoncomputable def BinegativityUpperBound.negativity (ρ : TwoQubitMatrix) : ℝ :=\n  2 * ((partialTranspose ρ)⁻).trace.re\n\nnoncomputable def BinegativityUpperBound.binegativity (ρ : TwoQubitMatrix) : ℝ :=\n  ((partialTranspose ρ)⁻).trace.re +\n    2 * ((partialTranspose ((partialTranspose ρ)⁻))⁻).trace.re\n\nnoncomputable def BinegativityUpperBound.pureConcurrence (ψ : Fin 2 × Fin 2 → ℂ) : ℝ :=\n  2 * ‖ψ (0, 0) * ψ (1, 1) - ψ (0, 1) * ψ (1, 0)‖\n\n/-- The convex roof over finite pure-state ensembles. Unit vectors and trace one\nmake the total weight one. -/\nnoncomputable def BinegativityUpperBound.concurrence (ρ : TwoQubitMatrix) : ℝ :=\n  sInf {s | ∃ (k : ℕ) (p : Fin k → ℝ) (ψ : Fin k → Fin 2 × Fin 2 → ℂ),\n    (∀ i, 0 ≤ p i) ∧ (∀ i, ∑ x, ‖ψ i x‖ ^ 2 = 1) ∧\n      ρ = ∑ i, (p i : ℂ) • vecMulVec (ψ i) (star (ψ i)) ∧\n      s = ∑ i, p i * pureConcurrence (ψ i)}\n\n/-- The upper inequality of Girard and Gour's Eq. (9), wherever its quotient is defined. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ρ : TwoQubitMatrix, IsDensity ρ → ∀ ν c : ℝ,\n    negativity ρ = ν → concurrence ρ = c → 0 < c ^ 2 + ν ^ 2 →\n    binegativity ρ ≤ ν / 2 * (c + ν) ^ 2 / (c ^ 2 + ν ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "8294f8c47abb80e7bb18999d032ab98770bc17ee3d03e230db818686e096597d"
+  },
+  "target_id": "proposition"
+}
