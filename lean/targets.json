@@ -24,6 +24,30 @@
           "value": "该上界检验两种常用的纠缠度量对任意两量子比特态双负性的约束，是否与它们对附录 B 中态族的约束同样强。"
         }
       },
+      "review": {
+        "boundary_cases": "For the separable pair (c,ν)=(0,0), the displayed quotient is undefined. Binegativity is zero there. The original p. 2 discussion and Property 1 identify this pair.",
+        "correspondence": {
+          "conclusion": "The binegativity is bounded above by (ν/2)(c+ν)²/(c²+ν²).",
+          "correspondence": "The English and Chinese publication fields and the frozen Lean target have the same objects, scope and inequality. The independently compiled proof uses a concrete state with strictly positive negativity.",
+          "definitions": "Page 1 and Eq. (1) give the trace definitions. Appendix A §1 gives the Wootters concurrence formula, which equals the finite convex roof used in Lean.",
+          "hypotheses": "Arbitrary positive semidefinite trace-one complex two-qubit states, with observed values N(ρ)=ν and C(ρ)=c and positive denominator for the printed quotient.",
+          "reviewer": "site-review-Gal-rHm0vae_20w74O3A9vMH4-XBDK8zxMhKnfLHt1w",
+          "scope": "This entry comprises the general upper inequality of Eq. (9). Appendix B treats the particular Eq. (10) family. The left side of Eq. (9), the lower bounds of Eqs. (7) and (8), and channel monotonicity are independent statements.",
+          "source_statement": "arXiv:1701.02724v3, p. 3, Eq. (9) right-hand inequality and Fig. 3. The text explicitly conjectures the bound for all states at fixed negativity and concurrence."
+        },
+        "dependencies": "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, and independently compiled TrureTuring 319003fd4fb142c40fd66dcc33ac1295944461b1 for the refutation.",
+        "domains": "Density matrices on ℂ² ⊗ ℂ² and real negativity and concurrence.",
+        "evidence": {
+          "audit_sha256": "0a2c203f66d46708b9b816a37f84411c671f5c2fab84582a5ff9dc6bb8aa3c77",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2ddcb3074da641ef131a1818ead6ab3836f0d2510a28a560751eb68da6255112"
+        },
+        "nonvacuity": "Independent Lean compilation verifies a refutation using a density witness with negativity 2/13, concurrence at least 4/13 and binegativity 1/7.",
+        "preparer": "site-publication-f63ee03b93e8eb87d39abba5c19589ad61c67a23",
+        "reviewer": "site-review-Gal-rHm0vae_20w74O3A9vMH4-XBDK8zxMhKnfLHt1w",
+        "source_sha256": "8bc10f9bda8407b4081c4761beb0adf0cba728e09c95771165aa0c03c582cd67",
+        "target_digest": "8294f8c47abb80e7bb18999d032ab98770bc17ee3d03e230db818686e096597d"
+      },
       "source": {
         "authors": [
           "Mark W. Girard",
@@ -35,7 +59,7 @@
         "revision": "f63ee03b93e8eb87d39abba5c19589ad61c67a23",
         "sha256": "8bc10f9bda8407b4081c4761beb0adf0cba728e09c95771165aa0c03c582cd67"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8294f8c47abb80e7bb18999d032ab98770bc17ee3d03e230db818686e096597d"
     }
   }
